@@ -1,0 +1,603 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Bounds for the maximal determinant of order 73}
+\author{Project directed by Josh Hurst}
+\date{Preprint, version 1 \enspace$\cdot$\enspace 25 December 2026}
+\hypersetup{pdftitle={Bounds for the maximal determinant of order 73},
+  pdfauthor={Project directed by Josh Hurst}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D(73)$ be the largest absolute determinant of a $73\times73$
+matrix with entries in $\{-1,1\}$. We obtain
+\[
+ 182\ \le\ \frac{D(73)}{18^{35}2^{72}}\ <\ 211.
+\]
+The lower bound comes from a Hadamard matrix of order 72 whose
+3-normalized excess attains the Orrick--Solomon bound.
+For the upper bound we compare the row and column Gram matrices.
+Their common spectrum limits the size of their departures from
+the Barba matrix. The identity $(MM^{\mathsf T})M=M(M^{\mathsf T}M)$
+then constrains where those departures can occur. We use finite
+integer calculations to exclude the remaining cases.
+\end{abstract}
+
+\section*{The problem}
+
+A sign matrix of order 73 specifies 73 vertices of the cube
+$[-1,1]^{73}$. With the vertices viewed as vectors from the origin,
+the volume of their parallelepiped is the absolute determinant.
+How large can this volume be?
+
+Throughout we measure it in units of $18^{35}2^{72}$, writing
+\[
+ \mu(M)=\frac{|\det M|}{18^{35}2^{72}}=\frac{18|\det M|}{72^{36}}.
+\]
+In these units the example of Orrick and Solomon~\cite{os} gives 174,
+and Ahluwalia's December 2026 example~\cite{ja} gives 178.
+The classical upper bound of Barba is $18\sqrt{145}$, approximately
+$216.75$~\cite{survey}. The normalized determinant need not be integral.
+
+\paragraph{Theorem.}
+There exists a sign matrix $M$ of order 73 with $\mu(M)=182$.
+Every sign matrix of order 73 satisfies $\mu(M)<211$.
+
+\paragraph{Scope.}
+The example attains the largest value allowed by a particular
+construction. Its verification uses only the matrix in the appendix.
+The upper bound applies to all sign matrices and uses no properties
+of that example. The exact value of $D(73)$ remains open.
+
+\section*{An example attaining 182}
+The example comes from doubling two copies of a Paley type II matrix
+of order 36, with a row permutation in one copy, followed by three
+closed-quadruple switches and normalization~\cite{survey,switch}.
+It is simpler to recover the input from the answer than to repeat
+the search.
+
+Delete the first four rows and the first column of the matrix in
+the appendix. Prepend three rows with sign patterns
+\[
+ (+,+,-,-),\qquad (+,-,+,-),\qquad (+,-,-,+),
+\]
+repeating each sign 18 times. The resulting matrix $N$ satisfies
+$NN^{\mathsf T}=72I$ by direct multiplication. Its first three rows
+sum to zero. Of the remaining rows, 65 sum to 8 and four sum to 16.
+Thus its excess, the sum of all entries, is 584.
+
+To see why this value is extremal for the construction, consider any
+Hadamard matrix with these three initial rows. Orthogonality to them
+forces the four blocks of length 18 in each subsequent row to have
+the same sum. Each block sum is even, so the 69 row sums have the
+form $8u_i$ with $u_i$ integral. Orthogonality gives
+$64\sum_i u_i^2=\|N\mathbf 1\|^2=72^2$. Summing
+$(u_i-1)(u_i-2)\ge0$ gives
+\[
+ 3\sum_i u_i\le81+2\cdot69=219.
+\]
+The excess is therefore at most $8\cdot73=584$, the order-72 case
+of the bound in~\cite[Theorem 4.2]{os}.
+
+Negating columns 1 through 19 and rows 2 through 4 of the matrix in
+the appendix gives the bordered matrix of~\cite[Theorem 3.1]{os}
+for the row order above. To match Definition 2.8 of the preprint
+exactly, exchange rows 1 and 3 of $N$ and correspondingly rows 2
+and 4 of the bordered matrix. Taking absolute values gives
+\[
+ |\det M|=72^{36}(2+584/72)=182\cdot18^{35}2^{72}.
+\]
+The same value follows by fraction-free elimination on $M$.
+
+\section*{Plan of the upper bound}
+The use of both Gram matrices to test whether a candidate can
+arise from a sign matrix has precedent in
+\href{https://maths-people.anu.edu.au/~brent/pd/rpb244.pdf}{Brent,
+Orrick, Osborn and Zimmermann, Section 4.2}. Here we use the
+relation between them to bound whole classes of candidates at once.
+
+The Barba comparison matrix $72I+J$ has every off-diagonal entry
+equal to one. After sign changes, each row or column inner product
+differs from one by a multiple of four. We call the multiplier a
+\emph{defect}. Small total defect would force many rows and columns
+to have exactly the inner products of the comparison matrix.
+Sections 1--4 show why the two sets of constraints cannot both hold
+when the defects are too sparse.
+
+At the other extreme, large total defect spreads the eigenvalues
+and reduces their product. Sections 5--7 first give the weaker
+bound $\mu<212$. Sections 8--11 retain the number of rows touched
+by the defects. This leaves a short list of possibilities, which
+we exclude by returning to the row and column constraints.
+The finite checks use the integer weights in one row at a time
+and scalar inequalities. They do not enumerate sign matrices.
+
+\section{Row and column constraints}
+
+Multiply each row by its original product and each column by its original product. Since the order is odd, every row product and every column product now equals the product of all entries of the original matrix. A global sign change preserves equality of these products. Every pair of rows, or columns, differs in an even number of positions. In what follows $J$ is the all-ones matrix, $\mathbf{1}$ is a column of ones, and the same letters are used at the indicated size. Write
+\begin{equation*}
+\begin{gathered}G=MM^T=72I+J+4A,\qquad H=M^TM=72I+J+4B,
+ \\ t=M\mathbf{1},\quad s=M^T\mathbf{1}.\end{gathered}
+\end{equation*}
+
+The symmetric integer matrices $A,B$ have zero diagonal and
+\begin{equation*}
+4(AM-MB)=t\mathbf{1}^T-\mathbf{1}s^T. \tag{1}
+\end{equation*}
+
+Define $S=\sum_{i<j}A_{ij}^2$, $a=\sum_{i<j}A_{ij}$ and analogously $S_B,b$. Since $\operatorname{tr}G^2=\operatorname{tr}H^2$,
+\begin{equation*}
+W=2S+a=2S_B+b,\qquad \sum_i(\lambda_i(G)-73)^2=73\cdot72+16W. \tag{2}
+\end{equation*}
+
+An entry $u$ above the diagonal contributes $2u^2+u$ to $W$, at least $u^2$. In particular $-W\le a,b\le W/3$. Define also $K_A=4S+a=W+2S$ and $K_B=4S_B+b$.
+
+On either side join indices when the corresponding defect is nonzero. Call an index active if incident to an edge, isolated otherwise. Suppose there is at least one isolated index on each side. By (1) the corresponding row and column sums have one common odd value $x$, chosen positive by global sign. Let $q$ be the number of isolated columns and $\alpha$ their average as columns of $M$. Then
+\begin{equation*}
+\|\alpha\|^2=1+72/q,\quad \mathbf{1}^T\alpha=x,\quad
+ D=A\alpha=(t-x\mathbf{1})/4\in\mathbb Z^{73}.
+\end{equation*}
+
+In fact each of these columns gives the same vector $D$ under $A$, by (1). Since $\alpha^Tt=145$ by the isolated rows of $H$, and $\|t\|^2=73\cdot145+8b$,
+\begin{equation*}
+\alpha^TA\alpha=(145-x^2)/4,\qquad
+ \sum_i(xD_i+2D_i^2)=73(145-x^2)/8+b. \tag{3}
+\end{equation*}
+
+The same argument applies with rows and columns interchanged. In particular, $b$ in (3) is the edge sum on the opposite side from $A$.
+
+Call a row fixed if its entries in the $q$ columns are constant. This is exactly $|\alpha_i|=1$. Write $c$ for the number of fixed rows, $h$ for the sum of their signs. We have
+\begin{equation*}
+c\le 1+72/q,\qquad c+(x-h)^2/(73-c)\le1+72/q \tag{4}
+\end{equation*}
+when $c<73$, by Cauchy. A degree-one vertex forces its neighbour to be fixed, even when the nonzero coefficient has magnitude greater than one. Indeed, its equation for $D$ has just one term. Each tree component containing an edge therefore accounts for a fixed vertex. Other components containing edges have at least as many edges as vertices. With $E$ edges the active count is at most $E+c$.
+
+\section{Bounds for one row}
+
+For the local estimates, put the larger active count $\rho$ on the row side by transposing if necessary. We count active rows and columns separately. Then $q\ge73-\rho$. Either edge cost, $w(u)=2u^2+u$ or $4u^2+u$, is positive for $u\ne0$. Suppose the total on the row side is at most $L_0$.
+
+In a row of $A$ restrict first to free (nonfixed) coordinates. Let $e$ be their cost, $r$ their signed sum, $H_0$ their squared norm, $d$ their nonzero count and $m$ their maximum magnitude. Their response $y$ to each isolated column is constant because the total response is $D_i$ and the fixed contribution is constant. Thus $y$ is integral with parity $r$. A single free sign could not have a constant response, so $d\ne1$. For $d=2$ both free signs vary, so the two coefficients must have equal magnitude, the two signs must be proportional on those columns and $y=0$. Hence $2q-73$ is at most the largest allowed absolute off-diagonal element of $G$.
+
+For $N=73-c$ and $z=x-h$ ordinary and centered Cauchy on the free coordinates give
+\begin{equation*}
+y^2\le H_0(1+72/q-c),\quad
+ q(Ny-zr)^2\le [N(72+q-cq)-qz^2]\,(NH_0-r^2). \tag{5}
+\end{equation*}
+
+Replacing $q$ by a lower bound weakens both inequalities. Add the $c$ fixed coefficients, of cost $f$ and response equal to their dot product with the fixed signs. Here $e+f\le L_0$. A fixed row has at least one fixed coefficient zero by the diagonal. On an active nonfixed row charge $m_i=e+2f$. The total of these charges is at most $2L_0$ because each edge between two free coordinates is counted twice, each free-to-fixed edge is charged twice, and edges between fixed coordinates are omitted.
+
+We need a lower bound on the absolute contribution required by (3). For $x=9,11,13$ set $F_i=\operatorname{sign}(145-x^2)(xD_i+2D_i^2)$. Inactive indices have zero score. The computations in Sections 3 and 4 enumerate multiplicities of entries in a single row, together with the marked fixed coordinates. All allowed nonzero coefficient values are listed, each with multiplicity from zero through the remaining budget divided by its cost, rounded down. Keeping a superset of necessary possibilities suffices.
+
+\section{First exclusion. \texorpdfstring{$W\ge36$}{W is at least 36}}
+
+Suppose $W\le35$. There are initially at least three isolated vertices per side. The bound $E+c\le35+1+\lfloor72/q\rfloor$ simultaneously improves the common lower bound on the two isolation counts as $3\to13\to32\to35$. Hence $x<15$ by Cauchy. If $x\le7$, (3) requires $\alpha^TA\alpha\ge24$. On the other hand
+\begin{equation*}
+\alpha^TA\alpha\le 2\sqrt{3W/8}\,\|\alpha\|^2<24.
+\end{equation*}
+
+Indeed retain only positive contributions. Same-sign products of coordinates need positive coefficients with cost at least $2u^2$ and opposite-sign products need negative coefficients with cost at least $u^2$. If $p,n$ are the masses of squared positive and negative coordinates, weighted Cauchy has second factor squared at most $(p^2+n^2)/4+pn\le3(p+n)^2/8$. This uses the valid factor $2$ for positive weights of all magnitudes.
+
+Now $x=9,11,13$. Equation (4) first forces $c\le2$ on both sides, so $q\ge36$. At $x=9$ the fixed sign lists up to permutation are empty, $+$, $-$ or $++$. At $x=11$, (4) forces $c\le1$, then $q\ge37$, and only $+$ or the empty list remains. At $x=13$ it further forces $c=0$, hence $q\ge38$. The required totals in (3) are respectively at least $549$, $184$ and $208$ by integrality and the bounds on $b$.
+
+Here the coefficient range is $-4$ through $3$, so the off-diagonal cap for $d=2$ is 15. The program \texttt{isolation.py} verifies the following single-row bounds using (5).
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$x$ & $c$ & lower $q$ & free row bound & fixed row bound \\
+\midrule
+9 & 0 & 36 & $13m_i/2$ & --- \\
+9 & 1 & 36 & $11m_i/2$ & 68 \\
+9 & 2 & 36 & $3m_i$ & 68 \\
+11 & 1 & 46 & $13m_i/6$ & 30 \\
+11 & 1 & 37 & $13(m_i-2)/3$ & 51 \\
+11 or 13 & 0 & 52 & $13m_i/5$ & --- \\
+11 or 13 & 0 & 38 & $13(m_i-2)$ & --- \\
+\bottomrule
+\end{tabular}\end{center}
+
+For $x=9$ the total charge is at most 70. The three upper bounds on the score are therefore $455$, $453$ and $346$, all below $549$. For $x=11$ with one fixed row use the first applicable bound if $\rho\le27$, and the second with at least 27 active free rows otherwise. With no fixed rows at $x=11$ or $13$, $\rho\le21$ or $\rho\ge28$ gives at most 182.
+
+It remains to treat $22\le\rho\le27$ with no fixed row at 11 or 13. Then $q\ge46$ forbids $d=2$, so each active cost is at least three. Thus $\rho=22$ or 23, $q\ge50$ and each active cost $e\le7$. For this short range the verifier also checks $r_i^2\le9+10(e-3)$, so $\sum r_i^2\le9\rho+10(70-3\rho)\le238$. As $\sum D_i=r^T\alpha$ for $r=A\mathbf{1}$,
+\begin{equation*}
+\left|\sum D_i-\frac{x}{73}\sum r_i\right|
+ \le\sqrt{238(1+72/50-x^2/73)}.
+\end{equation*}
+
+For 11 the error is below 14. Each active $r_i\le e-6$ and $D_i^2\le1+3(e-3)$ by the local check, giving $\sum r_i\le-62$ and $\sum D_i^2\le34$. The total score is at most $11(14-62\cdot11/73)+68<184$. For 13 the error is below $11/2$, $D_i\in\{-1,0\}$ and $\sum r_i\ge-70$. The total is at most $11(70\cdot13/73+11/2)<208$. This proves the exclusion.
+
+\section{Second exclusion. \texorpdfstring{$\max(K_A,K_B)\ge91$}{At least one of the two costs is at least 91}}
+
+Assume both costs at most 90. For every nonzero integer $w$, the edge cost satisfies $4w^2+w\ge3w^2\ge3$. Hence $S,S_B\le30$, $E\le30$ and both isolation counts start at 13. As before they reach 37 and then 41. Since $\sqrt{60}(1+72/41)<24$, even $\|A\|_F\|\alpha\|^2$ excludes $x\le7$. We have $x=9,11,13$, $c\le2$ and $2\le\rho\le30+c$ using Section 3 to exclude the empty graph. Further,
+\begin{equation*}
+-18\le 2W-K_B=b\le K_B/5\le18 .
+\end{equation*}
+
+The required scores are now $566$, $201$ and $201$.
+
+Use the second cost with range $-4$ through $4$ and cap 17 for the two-term test. In \texttt{mass.py}, for each $x,\rho$ and list of at most two fixed signs, apply (4) and (5) with $q=73-\rho$ as lower bound. Require $d\le\rho-1$ because every neighbour is active. Use the largest feasible fixed-row score (or zero) for each of the $c$ slots. There are $R$ active free rows with $\max(0,\rho-c)\le R\le\rho$.
+
+A useful correction in a few cases with $c=0$ follows from $\sum D_i=r^T\alpha$. For $\ell>0$ and any $\gamma$, the score sum is at most
+\begin{equation*}
+\sum_i\left(F_i-\gamma D_i+\frac{\gamma x r_i}{73}+\ell r_i^2\right)
+ +\frac{\gamma^2}{4\ell}(1+72/q-x^2/73). \tag{6}
+\end{equation*}
+
+This is Young's inequality for $\gamma r^T(\alpha-x\mathbf{1}/73)$. Only when $x=11,c=0$ use the following pairs $(\gamma,100\ell)$ at the indicated counts. Else keep scores unchanged without a correction term.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\rho$ & 9 & 10--11 & 12--13 & 14--16 \\
+\midrule
+pair & (6,20) & (8,23) & (10,30) & (8,40) \\
+\bottomrule
+\end{tabular}\end{center}
+
+At each charge keep the highest possible local score, corrected when indicated. For $R>0$, their average lies in the convex hull of these points with mean charge at most $180/R$. The largest possible mean score occurs at a point below or on the charge limit or at the intersection of that vertical line with a segment joining two points on opposite sides. Indeed the intersection of a convex polygon and a half-plane has just such vertices, including degenerate cases. Multiply by $R$ and add the fixed scores and the last term of (6) where used. When $R=0$ use only the fixed scores. The maximum bounds over all cases checked are
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$x$ & no fixed & $+$ & $-$ & $++$ & required \\
+\midrule
+9 & $1165/4$ & $2955/11$ & 398 & $305/2$ & 566 \\
+11 & 196 & 138 & --- & --- & 201 \\
+13 & 44 & --- & --- & --- & 201 \\
+\bottomrule
+\end{tabular}\end{center}
+
+All other fixed lists are excluded by (4) or the necessary local constraints. This proves the second exclusion.
+
+\section{Large variance}
+
+If $M$ is singular, the upper bound follows at once. Henceforth assume that $M$ is nonsingular. Fix trace and positive variance in the nonnegative eigenvalue orthant. If the maximum product is positive, the gradients of the two constraints are independent and the log product multipliers give $1/\lambda=u+v\lambda$. There must be exactly two positive roots $l<L$, with $v=-1/(lL)$. If the larger one is repeated, the difference of two of its coordinate directions is tangent to the constraints and the Lagrangian Hessian on it has positive sign, $-1/L^2+1/(lL)>0$, impossible at a maximum. Thus by (2),
+\begin{equation*}
+\mu^2\le324(73+72z)\left(\frac{73-z}{72}\right)^{72},
+ \qquad z=\sqrt{1+16W/(73\cdot72)}. \tag{7}
+\end{equation*}
+
+The right side decreases for $1\le z\le73$ by differentiation. Section 3 alone gives $\mu<214$. When $W\ge60$ we get $\mu<212$. Both strict comparisons use $z$ rounded down to a multiple of $10^{-6}$ by integer square root in \texttt{shape.py}.
+
+\section{Determinant comparison}
+
+The next comparison uses the side with large $K$, which may have fewer active indices. For the remaining $36\le W\le59$, take the side with $K_A\ge91$ and again write $r=A\mathbf{1}$, $k=\max |r_i|$. We need upper bounds for $\|r\|^2$. For an integer symmetric zero-diagonal array with squared edge mass $S$ and edge sum $a$, put
+\begin{equation*}
+D(S,a)=S+(S^2+a^2)/2.
+\end{equation*}
+
+Then $\|r\|^2\le\min(D(S,a),2Sk)$. Indeed, the linear mass $L_1=\sum_{i<j}|A_{ij}|$ is at most $S$. The positive and negative masses $p,n$ satisfy $p+n=L_1,\ p-n=a$. In expanding squared degrees, omit opposite-sign cross terms. Distinct edges share at most one vertex, so the remainder is at most $2S+(p^2+n^2-S)\le D(S,a)$. Also $\sum |r_i|\le2S$.
+
+For a positive definite base $P$ and symmetric perturbation $4C$ with positive definite sum, put $E=P^{-1/2}4CP^{-1/2}$. For any $0\le L\le\operatorname{tr}E^2$ we have
+\begin{equation*}
+\log\frac{\det P}{\det(P+4C)}
+ \ge-\operatorname{tr}E+\frac{L}{2+(4/3)\sqrt L}. \tag{8}
+\end{equation*}
+
+In fact $(u-\log(1+u))/u^2=\int_0^1 v/(1+vu)\,dv$ decreases for $u>-1$, with the continuous value at zero. Bound each eigenvalue from above by $\sqrt{\operatorname{tr}E^2}$, sum with weights $u^2$, then apply Jensen's inequality with density $2v$ on $[0,1]$ to the convex function $1/(1+v\sqrt{\operatorname{tr}E^2})$. The resulting lower bound is increasing in $\operatorname{tr}E^2$.
+
+Write
+\begin{equation*}
+L_h(S,a,D_0)=\frac{2S-2D_0/h+4a^2/h^2}{324},\qquad
+ f(L)=\frac{L}{2+(4/3)\sqrt L}.
+\end{equation*}
+
+First take $P=72I+J$, so $P^{-1}=(I-J/145)/72$. Expanding traces in (8) gives the following bound for $\Delta=\log(46980/\mu^2)$,
+\begin{equation*}
+\Delta\ge\frac{2a}{18\cdot145}
+ +f(L_{145}(S,a,\min(D(S,a),2Sk))). \tag{9}
+\end{equation*}
+
+For the second comparison choose an index with signed degree $d=\pm k$ and incident squared mass $t$. Put this index first and denote its remaining defect entries by the column $w$. Keep its incident edges in the base
+\begin{equation*}
+P_*=\begin{pmatrix}73&(\mathbf{1}+4w)^T\\
+ \mathbf{1}+4w&72I_{72}+J_{72}\end{pmatrix}.
+\end{equation*}
+
+Let the residual defect on 72 coordinates be $C$, with squared edge mass $R=S-t$ and signed edge sum $b'=a-d$. Define
+\begin{equation*}
+Q=46980-144t-36d+d^2,\qquad v=(1/2-d/36)\mathbf{1}+4w .
+\end{equation*}
+
+The scalar Schur complement of the lower block is $Q/648>0$ in the checked range. Thus $324\det P_*/72^{72}=Q$. The lower block of $P_*^{-1}$ is
+\begin{equation*}
+U=U_0+\frac{vv^T}{72^2(Q/648)},\qquad U_0=(I-J/144)/72 .
+\end{equation*}
+
+In (8), padding $C$ by a zero row and column, the linear term $-\operatorname{tr}E$ is
+$2b'/(18\cdot144)-\sum_{i<j}C_{ij}v_iv_j/Q$.
+For the quadratic term $\operatorname{tr}(UCUC)\ge\operatorname{tr}(U_0CU_0C)$ since each additional trace in the expansion is of the form $\operatorname{tr}(XCY C)=\|X^{1/2}CY^{1/2}\|_F^2\ge0$ for positive semidefinite $X,Y$.
+
+An upper bound $M_*$ on $\sum_{i<j}C_{ij}v_iv_j$ is the smaller of
+\begin{equation*}
+\sqrt{R/2}\,(18+2d+16t-d^2/6),\qquad
+ \frac{R+b'}2\max(l^2,u^2)+\frac{R-b'}2\max(0,-lu).
+\end{equation*}
+
+The first follows from Cauchy and $\|v\|^2=18+2d+16t-d^2/6$. The second bounds positive and negative linear masses separately with $l\le v_i\le u$. For an entry of $w$ with magnitude $j$, $j(j-1)\le t-|d|$, and $j(j+1)\le t+d$ if positive, $\le t-d$ if negative. These follow by summing entrywise inequalities. The script uses the largest integral $j$ allowed in each sign to give the endpoints.
+
+Consequently, using also $\log z\ge2(z-1)/(z+1)$ for $z\ge1$,
+\begin{equation*}
+\Delta\ge \frac{2(46980-Q)}{46980+Q}
+       +\frac{2b'}{18\cdot144}-\frac{M_*}{Q}
+       + f(L_{144}(R,b',D(R,b'))). \tag{10}
+\end{equation*}
+
+\section{The intermediate bound below 212}
+
+The program \texttt{shape.py} ranges over $36\le W\le59$, $\lceil W/3\rceil\le S\le W$, $a=W-2S\equiv S\bmod2$, $W+2S\ge91$, $0\le k\le S$, $d=\pm k$, $k\le t\le S-|a-d|$ and $t\equiv k\bmod2$. These necessary conditions follow from integrality and $|j|\le j^2$ for each edge. It uses (9) first, then (10) where necessary. Square roots in denominators of $f$ and in the mixing upper bound are rounded up at scale $10^6$. All logarithm comparisons are rational. With $z=46980/212^2$ it suffices to exceed $(z-1/z)/2=11697329/263933640\ge\log z$ by differentiation. The smallest lower bound among the residual comparisons is $29623661159256912017/648827990673885000000$ at $(W,S,a,d,t)=(36,34,-32,-12,14)$, which exceeds that threshold. This proves the intermediate bound $\mu<212$.
+
+\section{How the number of active indices affects the determinant}
+
+We next sharpen the comparison by tracking the number $n$ of active indices on the chosen side. The order of the matrix remains 73. Write $H_i=\sum_j A_{ij}^2$, $r=A\mathbf{1}$, $k=\max_i |r_i|$. Let $p$ be any of $1,2,3$ known to satisfy $H_i\ge p$ on every active row. Let $D_2=\sum r_i^2$, and use the following three upper bounds.
+
+\begin{enumerate}
+\item $D_2\le S+(S^2+a^2)/2$ by Section 6.
+\item $D_2\le p^2 n+(k+p)(2S-pn)$. On an active row, $r_i^2-p^2\le(k+p)(H_i-p)$ because $|r_i|\le H_i$. Sum and use $\sum H_i=2S$.
+\item Put $u=\min(k,\lfloor\sqrt{2S}\rfloor)$. For $b_i=|r_i|$ we have $b_i^2\le u b_i+k(b_i-u)_+$. On any set of $j$ indices the sum of $b_i$ is at most $\min(kj,2S,S+\binom j2)$. For the last bound charge squared edge masses once. On an internal edge of weight $w$ the extra linear mass costs at most one since $2|w|-w^2\le1$. Thus
+\begin{equation*}
+D_2\le2Su+k\max_{0\le j\le73}
+ \left(\min(kj,2S,S+\tbinom j2)-u j\right).
+\end{equation*}
+
+\end{enumerate}
+Use the minimum $D$ of the three. We also have an operator norm bound $\|A\|_2\le h=\sqrt{2S-n+1}$. Indeed for any vector $v$, Cauchy gives
+\begin{equation*}
+\|Av\|^2\le\sum_j v_j^2\sum_{i:A_{ij}\ne0} H_i .
+\end{equation*}
+
+For active $j$ the omitted terms include $H_j$ at least its degree and one or more units at every other non-neighbouring active index. Together they account for at least $n-1$. The bound for an isolated $j$ is automatic. This argument allows arbitrary integer weights.
+
+For $E=(72I+J)^{-1/2}\,4A(72I+J)^{-1/2}$, let $L=L_{145}(S,a,D)$ as in Section 6. Combining two bounds gives
+\begin{equation*}
+\Delta=\log(46980/\mu^2)\ \ge
+ \frac{2a}{18\cdot145}
+ +\max\left(\phi(L),\frac L2-\frac{T_3}{3\cdot18^3}\right),
+  \tag{11}
+\end{equation*}
+where $\phi(L)=\sqrt L-\log(1+\sqrt L)$ and
+\begin{equation*}
+T_3=\min(2Sh,\tfrac32(S+a)(S-1))+
+       \frac{3hD}{145}+\frac{6\max(a,0)D}{145^2}-\frac{8a^3}{145^3}.
+\end{equation*}
+
+The first part is (8) before the Jensen relaxation. For the second, $-\log(1+z)\ge-z+z^2/2-z^3/3$ for $z>-1$, as the difference has derivative $z^3/(1+z)$ and vanishes at zero. Cyclic expansion gives
+\begin{equation*}
+18^3\operatorname{tr} E^3
+ =\operatorname{tr} A^3-3r^TAr/145+6aD_2/145^2-8a^3/145^3.
+\end{equation*}
+
+Use $|r^TAr|\le hD$ and $\operatorname{tr} A^3\le2Sh$. For the alternate bound on the last trace, each positive triangle product contains at least one positive edge. For a fixed positive edge of weight $w$, the sum of the absolute products along its two-step alternatives is at most $(S-w^2)/2$ by $2|xy|\le x^2+y^2$. Count the six orientations, allow repeated counting of positive triangles, and use $\sum_{w>0} w\le(S+a)/2$. This proves (11). In particular no unproved bound on a weighted three-step walk sum is used.
+
+Use also the star comparison (10), with $\phi$ in place of its Jensen lower bound and the two-term lower bound for its logarithm specified below. For the chosen active row of signed degree $d=\pm k$ and squared norm $t$, the additional necessary conditions are
+\begin{equation*}
+t\ge p,\qquad k^2\le(n-1)t,\qquad t+(n-1)p\le2S . \tag{12}
+\end{equation*}
+
+When $k=0$ choose any active row. Then $t$ is positive and even.
+
+\section{Bounds on the number of active indices}
+
+Suppose $\mu\ge211$. Formula (7) excludes $W\ge72$. For a side with $K_A=W+2S\ge91$, \texttt{cutoff.py} checks $36\le W\le71$, $\lceil W/3\rceil\le S\le W$, $a=W-2S\equiv S\bmod2$, $0\le k\le S$, $d=\pm k$ and $\max(1,k)\le t\le S-|a-d|$ with $t\equiv k\bmod2$. It applies (11), (12) and the star comparison. For fixed remaining scalars the bound (11) is nondecreasing in $n$ because $D$ and $h$ are nonincreasing. Neither term of (11) can decrease when these two upper bounds decrease. Therefore the script can bisect the interval in (12) to find its last possibly feasible $n$. Taking $p=1,n=2$ first gives a valid weak test for all cases since $p=1$ always holds and a nonempty graph has at least two active vertices.
+
+The arithmetic uses scale $10^8$. For $0\le y<1$,
+\begin{equation*}
+2(y+y^3/3)\le\log\frac{1+y}{1-y}
+ \le2(y+y^3/3)+\frac{2y^5}{5(1-y^2)} .
+\end{equation*}
+
+This follows by bounding the tail of the power series by a geometric series. The log threshold is rounded up to $5376100/10^8$. For $\phi(L)$ the square root is rounded down, since $z-\log(1+z)$ increases at $z\ge0$. The logarithm subtracted from that value is rounded up. Roots in upper bounds on $h$ and the star mixing term are rounded up. All divisions use floors or ceilings in the direction that weakens the bound. For each value of $W$, the table gives an upper bound on each parameter separately. The largest entries in a row need not occur together.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$W$ & $S$ & $k$ & $n$ at $p=1$ & $n$ at $p=2$ & $n$ at $p=3$ & $S$ for $n\ge37$ \\
+\midrule
+36 & 34 & 19 & 45 & 28 & 19 & 32 \\
+37 & 35 & 18 & 45 & 29 & 19 & 33 \\
+38 & 36 & 18 & 46 & 29 & 20 & 32 \\
+39 & 37 & 18 & 44 & 27 & 19 & 33 \\
+40 & 36 & 17 & 43 & 26 & 18 & 34 \\
+41 & 37 & 16 & 43 & 25 & 18 & 35 \\
+42 & 38 & 16 & 39 & 22 & 17 & 36 \\
+43 & 39 & 16 & 35 & 21 & 16 & --- \\
+44 & 38 & 14 & 33 & 20 & 15 & --- \\
+45 & 27 & 11 & 31 & 18 & 13 & --- \\
+46 & 26 & 10 & 27 & 15 & 12 & --- \\
+47 & 23 & 10 & 24 & 14 & 11 & --- \\
+48 & 22 & 9 & 19 & 12 & 9 & --- \\
+49 & 21 & 8 & 14 & 9 & 8 & --- \\
+\bottomrule
+\end{tabular}\end{center}
+
+There are no surviving $W\ge50$ for a side with $K\ge91$. At least one side satisfies that condition. On a side with $K\le90$, simply use $S\le\lfloor(90-W)/2\rfloor$ and $pn\le2S$. The program \texttt{tight.py} checks the consequences below for these alternatives separately before combining them. In particular, both sides have $S\le39$, $n\le54$, $a,b\ge-35$, with $a,b\ge0$ if $W\ge47$.
+
+\section{Isolated indices and the minimum active row norm}
+
+We now orient the matrix afresh. Transpose if necessary so that the row side has the larger active count $\rho$. The side chosen here need not be the side with $K\ge91$ used for the determinant comparison. By Section 9 each side has at least 19 isolated indices. By (4) there are at most four fixed coordinates, hence $\rho\le39+4=43$ and the common isolation bound improves to 30. Now at most three are fixed. If $\rho\ge37$ the relevant side has $S\le36$, hence $\rho\le39$. Thus $q\ge34$ on both sides. When $W\ge43$ one has $q\ge38$, and when $W\ge46$ one has $q\ge46$, using the table together with $n\le S+3$.
+
+On a positive edge the cost is at least $(9/4)w^2$ because $w\le4$ at $W\le49$. In the weighted Cauchy argument of Section 3 replace $3/8$ by $13/36$ since $2(P^2+N^2)/9+PN\le13(P+N)^2/36$ for the two sign masses. For $W\le42$ the bound $q\ge34$ first excludes $x\le5$. Equation (4) at $x\ge7$ now excludes three fixed coordinates, hence $q\ge35$. Using $(W,q)$ bounded by $(42,35),(45,38),(49,46)$ in their respective ranges excludes $x\le7$ and $x\ge15$. Thus $x=9,11,13$, and there are at most two fixed coordinates. At 9 a pair must be positive. At 11 or 13 at most one is fixed and $\rho\le37$, so $q\ge36$.
+
+The exceptional lists at 11 or 13 are a negative fixed coordinate at 11 or a positive one at 13. Both force $q=36$ by (4), and so $\rho=37$ on our chosen, larger side. Then $37\le S+1$, so the support bounds force $W=42$, $S=36$, $k\le16$. All 36 edges have magnitude one. There are just three positive edges since $W-S=6$. There must be a tree component, and each tree component with edges requires a fixed vertex. Thus exactly one component is a tree, and all other active components are unicyclic with no leaves, hence cycles. The tree is a star, since all leaves must be adjacent to the sole fixed vertex. Its degree is at most $k+2\cdot3\le22$. At least 14 active vertices remain in cycles. Equality holds in (4), so every free coordinate of $\alpha$ equals $12/72=1/6$. On each cycle integrality of $D=A\alpha$ forces the two incident signs to cancel. At least seven positive edges are needed, a contradiction.
+
+Now suppose there are no fixed rows on the larger side. Every active row has at least two neighbours, hence $p=2$. The support bounds imply $\rho\le30$, with $W\le40$ if $\rho\ge27$. If some row has exactly two neighbours, those two rows of $M$ are proportional across the isolated columns by (5) and its preceding argument. For $\rho\le26$, $2q-73\ge21$ exceeds the largest possible off-diagonal magnitude 19. Otherwise $2q-73\ge13$, so the edge joining the two neighbours costs at least 21. The sum of all row costs is at least $2\rho+2(21-1)$, since each endpoint also has another edge. This exceeds $2W$. Thus every active row has at least three neighbours, and $p=3$ gives $\rho\le20$, improved to 16 for $W\ge47$.
+
+\section{Excluding the remaining cases}
+
+Use the same scores $F_i$ and charge $m_i=e+2f$ from Section 2. The required sums at $x=9,11,13$ are at least $549$, $184$ and $203$ respectively. For $x=11$ and $W\ge47$ the required sum is at least 219. Write $W_{\rm cap}$ for the upper bound on $W$ in each range of $\rho$. The resulting bounds are
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\rho$ & 2--24 & 25--27 & 28--31 & 32--33 & 34--35 & 36--38 \\
+\midrule
+$W_{\rm cap}$ & 49 & 46 & 45 & 44 & 43 & 42 \\
+\bottomrule
+\end{tabular}\end{center}
+
+These entries follow from the support bounds with $p=1$ and $n\le S+2$. The total charge is at most $2W_{\rm cap}$. The program \texttt{tight.py} enumerates multiplicities in a single row for weights from $-5$ to $4$, omitting zero. It uses (5) with the lower bound $q\ge73-\rho$. It uses the following relaxations.
+
+\paragraph{Case $x=9$, except for a single negative fixed row.} Without fixed rows, $q\ge53$ gives $F_i\le13m_i/3$. With a positive fixed coordinate or two positive fixed coordinates, $q\ge35$ gives respectively $11m_i/3$ and $3m_i$ on active free rows, with at most 95 for each fixed row. Even at charge 98 each total is below 549.
+\paragraph{One fixed row, negative at $x=9$ or positive at $x=11$.} Use the two-point average bound of Section 4 with $R=\rho-1$ or $\rho$ active free rows. The largest upper totals, including the fixed row, are 510 and 181 respectively.
+\paragraph{No fixed rows at $x=11$ or $13$.} Take $\rho\le20$ and $W\le46$, or $\rho\le16$ for $47\le W\le49$. At 13 the necessary local charges already leave no feasible active count. At 11 use (6) of Sections 1--4, with the following pairs $(\gamma,100\ell)$ and no correction outside the listed values.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\rho$ & 6, 10--12, 17 & 7 & 8--9 & 13--15 & 16, 18--20 \\
+\midrule
+pair & (7,20) & (4,10) & (8,23) & (6,15) & (7,15) \\
+\bottomrule
+\end{tabular}\end{center}
+
+The resulting upper totals at 11 are $465746/2555<184$ and $1009327/5110<219$ in the two ranges. All cases contradict (3). This rules out $\mu\ge211$ and proves the upper bound. $\square$
+
+
+\section*{Reproducing the calculations}
+The \href{https://github.com/josh-hurst/maximal-determinant-73/tree/v1}{companion files for version 1}
+include \texttt{verify\_matrix.py}, which reads
+\texttt{M73.txt} and checks the determinant, orthogonality and row sums.
+For the upper bound, run the following commands in the directory
+containing the accompanying Python files, with assertions enabled.
+\begin{verbatim}
+python3 -B isolation.py
+python3 -B mass.py
+python3 -B shape.py
+python3 -B tight.py
+\end{verbatim}
+The last command uses \texttt{cutoff.py} and \texttt{shape.py}.
+All programs use only the Python standard library. They check the
+finite arithmetic inequalities. The deductions reducing the problem
+to those inequalities are given in the text.
+
+\paragraph{Contributions and use of AI.}
+Josh Hurst directed the research project. An AI system selected
+the problem. Gemini Neon found the matrix. Claude Opus 5.5 and
+GPT-6.3 Astra sessions checked the construction. GPT-6.3 Astra
+developed the upper-bound argument and prepared this manuscript
+from the project notes. A separate session of the same model
+examined the upper-bound argument before this manuscript was
+assembled. The manuscript has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ja}
+J. Ahluwalia.
+\href{https://github.com/daniel-munro/leaps-in-bounds/pull/541}
+{Order-73 lower-bound certificate}.
+\emph{Leaps in Bounds}, 15 December 2026.
+
+\bibitem{survey}
+P. Browne, R. Egan, F. Hegarty and P. \'O Cath\'ain.
+\href{https://arxiv.org/abs/2104.06756}
+{A survey of the Hadamard maximal determinant problem}.
+arXiv:2104.06756.
+
+\bibitem{switch}
+W. P. Orrick.
+\href{https://arxiv.org/abs/math/0507515}
+{Switching operations for Hadamard matrices}.
+arXiv:math/0507515.
+
+\bibitem{os}
+W. P. Orrick and B. Solomon.
+\href{https://doi.org/10.1016/j.disc.2006.04.041}
+{Large-determinant sign matrices of order $4k+1$}.
+\emph{Discrete Mathematics} \textbf{307} (2007), 226--236.
+\href{https://arxiv.org/abs/math/0311292}{Preprint}.
+\end{thebibliography}
+
+\clearpage
+\section*{Appendix. A matrix of order 73}
+Each line is one row. The symbols \texttt{+} and \texttt{-}
+represent $1$ and $-1$, respectively.
+\begin{center}
+\begin{minipage}{0.84\linewidth}
+\fontsize{8}{7.6}\selectfont
+\begin{verbatim}
+-------------------++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-++++++++++++++++++------------------++++++++++++++++++++++++++++++++++++
+-++++++++++++++++++++++++++++++++++++------------------++++++++++++++++++
+-++++++++++++++++++++++++++++++++++++++++++++++++++++++------------------
+++-+--+++---++++-++-++-+-+-+---++++++++-++-+-+++-+++-------+-+-++++++++-+
++--++-+++++-----+++-+++++-+--++++----++++-+----++++-+----+-++-+++-++--+-+
++--+-++--+-+++++--++-+---++-+++++-+---+--+++--+++++--+-++-++--++--++--++-
+++--+-++-+++-++---++-++-++-++-+-+--+-+--+-+--++-+-++++-+--+--+++++-++---+
+++++-+-++-+-+++-----+++-+-+++++--+---+++-+++-+-+---+--++--+---+-++++--+++
+++---+++-++-+---+++---++++++++--+---+-+--+-++++-+-++-+-+-+--+--+-++--++++
++---++++++-+--+++--+----++---+++++-++-+++-++-+++----+-++----+----++++++++
++-++--+++--+-+-+-++++-+-+-+-++-+-+-+---+--++++--+-++++--+--+-+-+-++-+-+++
++++----++--+++--++++-+---+++++++--+--++---+-+++--++-+-+-++--+-+--+++++--+
+++-++-++-+-+--++-+-++--+--+++-++--+-++++-----+-+--+++++++++----++-+--+-++
++-+++-+-++++-+--+--+-+-+-++-+--+-++-++-+-+-+++-++-+--+-+----+++-++-+-++-+
+++--++-+-++-++-++---++-+-+-++-+--+-++--+--+-+--+++++++--+--+--+---+++++++
++--+++-++-----+++++--+++-++-+++--++----++++-+++++--+---++++--+-+---+++--+
+++-+----+-+++-+-++++---+++-++-++-+-+-+-+--+++-++++--+--+-+++---+++---+++-
++++-+--+++++--+--+-+-+-++-+++--+++----+-++++----++-+-+++++-+-+----+++++--
+++-+-+--+++-+-++-+-+--+--++-++--++++--+++----+--+++-+++--+-+-++-++-+-+-++
++++--++--++++-+---++++-+--++-+---++-+-+++-+-++-+++--+--+--++++-+-++-+---+
+++-++--+-++--++--++++---+++-+++----++-++++-++--+-++---+-+-+-++++-+--+++--
++----+-+++++++---+++-+++-----++--+++++++---+--+-+--++++-+-+-++-++-++-++--
++----++++-+++++-+--+---++-+--+++++--++--++--++--++++--+-+-++--+++---++-++
+++++--++-++---+-+-+---+---++-++++-++++-+-++-+-+++----++-+--+-+--++++++-+-
++-++---+-+-++-+++-+++++++-+---+-+---+------+++++-+-++++--+++-++--+-+-++-+
+++-+++-+++-+---+--+++-+++--+-++--++--++--++++-+--++--+-+---++++-+---++-++
+++-+++-+---+-+-+++-+-++---++++--+-+-++--+--++--+++-++-++---++--+++-++-++-
++-+-+---+++--++-+++-+-+--++-+-+-+++-+++-+--++++--+--++-++-++----+-+-+-+++
++--+++++-++-+--++----+--+++-+-++-+++-++---++++---+-+-++--+++++-++++-+----
+++-+--+-+++++---++-++++----+--+-++++----++++++-+--+--++-+++-+--+---++-+++
++-++-+-+-++--+-+-+++++--++-+--++-+--++-+++---++-++---+++++-++--+-+-+---++
++-++-+++--+--++++--++-++-+-+--+-+++--++-+-+++---+-+-+-++++---+++-++--++--
++++-+++----+--++++-+-++-++-+-++----+++++-+-+++--+++-----++++-+--+-++--+-+
++---+-+-++++-+-++-+++++----+++--++-+--++-+--++++-+-+--++++-+--+++++--+---
++++++++++-+-------+--------++++++++++------+-++++++++-+++++++++-------+-+
+++++--++++---++-+----+++++-+-+-+--++--+++--+++---+-+++-++-+++-++---+-+-+-
++++-+++++--+--+-+-+++-++-++-+----+++++-++++---+--+++-++--++++-++-+++--++-
+++---++-++--+-+++-+-++--+-++++-+-+--++-++--++-+---+-++++++---++++--++-+--
++-+-++-++-+-++++-+-++-+-+-++---++-+++--+--+++++++++--+-+-++-+-+++-++++---
++--++-+---++++++--+--++++-+++-----+++++++-++-++-+-----+-++-++-+-----+++++
++++-+----+++++++------+++---+++++++--+-++--++-++-+++----++--++-+-+++---++
+++--+-+-+-+-+--++++++++-++---+-+--+-++--+-++---+++-+-++++-+--++--++--+-++
+++++-+---+++---+++---++-+-+----+++++++++-++---+--++++--++-+---++-+--+++-+
+++---++-+-++-+++--+-+-+++++---++--++--+--+--+--+++-+++++++--+---++-++-+-+
+++++++--+-++---+--+-++-+----+++++--++++-++-+++--+---++---++---++-+++++-+-
+++-----+-+++-+++++--++++-++--+-+-+-+-+---+-+-++++-+-+-++-++++++---+-+--+-
++--++++---++++--++--+-+++--+++++--+----+++---++--++-++++--++-+---++++++--
++-+--+--++++--++-++--++-++-++-++--+-+---+++-++-+--+++-+----++++++-+--+++-
++-+++-+-+-+-+-++-+-+-+-+-+++-++-+--+-+-+-+--+-+--+-+++++----++++--+-+-+++
++-++--+-++--++-++-++--+-+-+++-+--+-++++-++-----++++++--+-++-++----++++-+-
++--+++-+++-+++----+--+++-+++---++--++--++++++----++-+-+++++--+--+++----++
++-+-++++---++-+-++--+++---+++-++-+-+--+-++-+--++++--++--+---++++++---+-++
++++-+--++-+-++-++--+-+-++-+--++---+++-+-+++--+++--+-++-+++-+-+-+++----++-
++-+-+-++-+--+-++-++-++-++---++--++++-+---++-++--+++-+-+++-+-+---++-+-+++-
++++--++---+--+-+++++++-+--+-+-+++--+--+++-+++-+---++--++--++++--+--+-+-++
+++-++--+--+++--++-+++---++++---++++---++++--+++-+--++---+-+-+++-+-++--++-
++++++-+--+-+++---+--+---+++--++--++++---+++++-+-+--++-++-+-+--+++-++-+--+
++++++------++++-+-+-+++--+---+++++--+-++--+--+--++++-+++-+--++-++---++++-
++-++++---+---++-++++-+-++--+-+-+-+++--+-+---+-+++-++-++--++---+-+++-+-+++
+++-+++------+++-++++--+++---+--+++-++++--++-++-+----+++++--+++++--++----+
++-+---++--++-+-++++----+++-+++--+++-+-++-+++---+-+--+++--++--++++--++--++
++------+++-+++++++--+------++++++-+++++++++-+---+--+-+-+-++++++--+----+-+
+++-+-++-++---++-++-+++-++---+-+-+-+-+--+-+++-++-++-++---++--+++-+++-+--+-
++--++++-+-++-++--+--++--++++-+--++--+++---+-+-++--++++--++++++---+-+-+-+-
++-+-++--++-++---+++-+--+++++--+-+-++-+++---+-+-++-++--+++--+-+++-+-++--+-
++-++-+-+--+++-+-+-++++--++--++--+-++-+-+++-+---+--++++-+++-++---+-+-++--+
++-++-+++-++++----+-++-++-+--++-+---++++-+-+-++++-+-+---+++---++-+--++-++-
++++-++++++--++-----++++-++--+--++-+--+++-+--+-+++---+-+--+++-+-+----+++++
+++++-+--++-+-+-++---+--+++++++--+--+-+--+-+--+++++---++-+-+-++-++-+--++-+
+++++--+++--++--+-+---+++++--+-+-++--+-+++---+-+++-+--++++-+++-+-+++-+----
++++-+++--+--++-+-+++--++-+++-+++++---+-+++++-+-+---+++--+++++-+-++--+++--
++-+++---+++-+-+++--++-++-+-+++-+----+-+--+++--+-+-+++-+-+-+++--+++-++---+
+\end{verbatim}
+\end{minipage}
+\end{center}
+\end{document}
